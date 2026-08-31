@@ -53,32 +53,27 @@ async def generate_care_plan(
     care_plans_repo.delete_care_plans_for_plant(user_id, plant_id)
 
     # Generate care plan using AI
-    prompt = f"""Based on the following plant information, generate a specific care plan with actionable daily and weekly tasks.
+    prompt = f"""Generate a care plan for this plant.
 
-Plant Details:
-- Name: {plant.get('name', 'Unknown')}
-- Species: {plant.get('species', 'Unknown')}
-- Health Status: {plant.get('health_status', 'Unknown')}
-- Health Score: {plant.get('health_score', 'Unknown')}%
-- Location: {plant.get('location', 'Unknown')}
-- Goal: {plant.get('goal', 'General care')}
+    Plant: {plant.get('name', 'Unknown')} ({plant.get('species', 'Unknown')})
+    Health: {plant.get('health_status', 'Unknown')} ({plant.get('health_score', '?')}%)
+    Location: {plant.get('location', 'Unknown')}
+    Goal: {plant.get('goal', 'General care')}
 
-Generate 3-5 specific care tasks. For each task, provide:
-1. task_type: one of [water, fertilize, sunlight, rotate, prune, mist, inspect, repot]
-2. title: short action title (e.g., "Water your plant")
-3. description: specific instructions with quantities (e.g., "Apply 200ml of room temperature water at the base")
-4. frequency: one of [daily, weekly, 2x_weekly, 3x_weekly]
-5. times_per_week: number (7 for daily, 1 for weekly, 2 for 2x_weekly, 3 for 3x_weekly)
-6. priority: one of [high, medium, low]
+    Generate 3-5 tasks. For descriptions:
+    - Include specific quantities and methods (e.g., "200ml of water", "2 tsp neem oil per quart")
+    - Do NOT include frequency reminders like "repeat weekly" or "do this daily" - the app handles scheduling
+    - Do NOT include monitoring instructions like "check for progress" or "watch for changes"
+    - Focus on the HOW, not the WHEN
 
-Consider the plant's current health score when recommending care intensity.
+    Respond ONLY with JSON array:
+    [
+    {{"task_type": "water", "title": "Water Plant", "description": "Water at the base with 200ml of room temperature water. Avoid wetting the leaves.", "frequency": "2x_weekly", "times_per_week": 2, "priority": "high"}}
+    ]
 
-Respond ONLY with a JSON array of tasks, no other text:
-[
-  {{"task_type": "water", "title": "...", "description": "...", "frequency": "daily", "times_per_week": 7, "priority": "high"}},
-  ...
-]
-"""
+    Task types: water, fertilize, sunlight, rotate, prune, mist, inspect, repot
+    Frequencies: daily (7), weekly (1), 2x_weekly (2), 3x_weekly (3)
+    Priority: high, medium, low"""
 
     try:
         bedrock = get_bedrock_client()

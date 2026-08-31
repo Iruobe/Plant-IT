@@ -50,6 +50,7 @@ from botocore.compat import (
 from botocore.docs.utils import (
     AppendParamDocumentation,
     AutoPopulatedParam,
+    DocumentModifiedShape,
     HideParamFromOperations,
 )
 from botocore.endpoint_provider import VALID_HOST_LABEL_RE
@@ -218,14 +219,7 @@ def set_operation_specific_signer(context, signing_name, **kwargs):
             return auth_type
 
         if auth_type == 'v4a':
-            # If sigv4a is chosen, we must add additional signing config for
-            # global signature.
-            region = _resolve_sigv4a_region(context)
-            signing = {'region': region, 'signing_name': signing_name}
-            if 'signing' in context:
-                context['signing'].update(signing)
-            else:
-                context['signing'] = signing
+            _set_sigv4a_signing_context(context, signing_name)
             signature_version = 'v4a'
         else:
             signature_version = 'v4'
@@ -263,6 +257,17 @@ def _resolve_sigv4a_region(context):
     if not region and context.get('signing', {}).get('region'):
         region = context['signing']['region']
     return region or '*'
+
+
+def _set_sigv4a_signing_context(context, signing_name):
+    # SigV4A signs for a region set rather than a single credential scope
+    # region, so ensure the request context reflects the configured region set.
+    region = _resolve_sigv4a_region(context)
+    signing = {'region': region, 'signing_name': signing_name}
+    if 'signing' in context:
+        context['signing'].update(signing)
+    else:
+        context['signing'] = signing
 
 
 def decode_console_output(parsed, **kwargs):
@@ -1433,6 +1438,9 @@ def _set_auth_scheme_preference_signer(context, signing_name, **kwargs):
         register_feature_id('BEARER_SERVICE_ENV_VARS')
         resolved_signature_version = 'bearer'
 
+    if resolved_signature_version == 'v4a':
+        _set_sigv4a_signing_context(context, signing_name)
+
     if resolved_signature_version == signature_version:
         return None
     return resolved_signature_version
@@ -1488,6 +1496,22 @@ BUILTIN_HANDLERS = [
         ClientMethodAlias('delete_whatsapp_message_media'),
     ),
     (
+        'getattr.cloudwatch.get_o_tel_enrichment',
+        ClientMethodAlias('get_otel_enrichment'),
+    ),
+    (
+        'getattr.cloudwatch.start_o_tel_enrichment',
+        ClientMethodAlias('start_otel_enrichment'),
+    ),
+    (
+        'getattr.cloudwatch.stop_o_tel_enrichment',
+        ClientMethodAlias('stop_otel_enrichment'),
+    ),
+    (
+        'getattr.signin.create_o_auth2_token',
+        ClientMethodAlias('create_oauth2_token'),
+    ),
+    (
         'before-parameter-build.s3.UploadPart',
         convert_body_to_file_like_object,
         REGISTER_LAST,
@@ -1519,6 +1543,15 @@ BUILTIN_HANDLERS = [
         enable_millisecond_timestamp_precision,
     ),
     ('after-call.iam', json_decode_policies),
+    (
+        'docs.*.iam.*.complete-section',
+        DocumentModifiedShape(
+            'policyDocumentType',
+            new_type='dict',
+            new_description=None,
+            new_example_value='{}',
+        ).replace_documentation_for_matching_shape,
+    ),
     ('after-call.ec2.GetConsoleOutput', decode_console_output),
     ('after-call.cloudformation.GetTemplate', json_decode_template_body),
     ('after-call.s3.GetBucketLocation', parse_get_bucket_location),

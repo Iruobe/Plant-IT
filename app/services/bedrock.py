@@ -31,23 +31,68 @@ def analyze_plant_image(image_key: str) -> dict:
 
     client = get_bedrock_client()
 
-    prompt = """You are a plant health expert. Analyze this plant image and provide:
+    # Prompt
+    prompt = """You are a plant health expert. Analyze this plant image.
 
-1. **Plant Identification**: What type of plant is this? (if identifiable)
-2. **Health Score**: Rate the plant's health from 0-100
-3. **Health Status**: One of: healthy, mild_issues, moderate_issues, severe_issues, critical
-4. **Issues Found**: List any problems you can see (yellowing, spots, wilting, pests, etc.)
-5. **Recommendations**: Specific care advice to improve the plant's health
+    Respond in this exact JSON format:
+    {
+        "plant_type": "Common name (Scientific name if known)",
+        "health_score": 0-100,
+        "health_status": "healthy|mild_issues|moderate_issues|severe_issues|critical",
+        "issues": ["Issue 1", "Issue 2"],
+        "recommendations": ["Actionable tip 1", "Actionable tip 2"],
+        "summary": "Brief 1-2 sentence assessment."
+    }
 
-Respond in this exact JSON format:
-{
-    "plant_type": "string",
-    "health_score": number,
-    "health_status": "string",
-    "issues": ["string"],
-    "recommendations": ["string"],
-    "summary": "A brief 1-2 sentence summary"
-}"""
+    SCORING METHOD - start at 100 and subtract for each issue observed:
+
+    Leaf color:
+    - 1-2 yellowing older/lower leaves (natural aging): -3 to -5
+    - Widespread interveinal yellowing (nutrient deficiency): -10 to -15
+    - Overall pale or yellowed foliage: -15 to -20
+
+    Dead tissue:
+    - Brown leaf tips only: -5 to -8
+    - Brown leaf margins: -8 to -12
+    - Large dead patches or more than 25% dead leaves: -15 to -25
+
+    Wilting:
+    - Slight drooping: -5 to -10
+    - Pronounced wilting across the plant: -15 to -25
+    - Collapsed, limp stems: -30
+
+    Pests:
+    - Indirect signs only (stippling, webbing, sticky residue): -10 to -15
+    - Visible pests in one area: -15 to -25
+    - Heavy infestation: -30 to -50
+
+    Disease:
+    - A few isolated leaf spots: -8 to -12
+    - Spreading lesions or mildew coverage: -15 to -30
+    - Rot (mushy, blackened stems or base): -40
+
+    Growth and structure:
+    - Leggy, stretched growth from low light: -5 to -10
+    - Sparse foliage or heavy leaf drop: -10 to -20
+    - Minor mechanical damage (torn leaves): -3 to -5
+
+    HARD CAPS (override the subtraction total):
+    - Visible rot or heavy pest infestation: final score must be 25 or below
+    - Spreading disease or majority of foliage affected: 49 or below
+
+    RULES:
+    - Derive health_status from the final score: 90-100 healthy, 75-89 mild_issues,
+      50-74 moderate_issues, 25-49 severe_issues, 0-24 critical
+    - Judge against the species' NORMAL appearance. Variegation, colored leaf
+      undersides, and naturally trailing or drooping habits are NOT issues.
+    - Only score what is visible in the image. Never invent problems.
+    - If the image is blurry or the plant is only partially visible, note this in
+      the summary and assess only what you can see.
+
+    Guidelines:
+    - Issues: Be specific but brief (e.g., "Yellow lower leaves", "Brown leaf tips")
+    - Recommendations: Include specifics like quantities, but no frequency info (e.g., "Apply balanced 10-10-10 fertilizer diluted to half strength")
+    - Summary: 1-2 sentences max"""
 
     response = client.invoke_model(
         modelId="anthropic.claude-sonnet-4-6",
