@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="t d">
+<title id="t">Plant IT API</title>
+<desc id="d">Plant IT API. Requests travel from the app to AWS Lambda, then to DynamoDB and Amazon Bedrock and back.</desc>
+<defs>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1f1f23"/></pattern>
+  <clipPath id="card"><rect width="1200" height="320" rx="20"/></clipPath>
+</defs>
+<style>
+  .in{opacity:0;animation:rise .8s ease-out forwards}
+  .d1{animation-delay:.1s} .d2{animation-delay:.3s} .d3{animation-delay:.5s}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.in{animation:none;opacity:1}}
+</style>
+<g clip-path="url(#card)">
+  <rect width="1200" height="320" fill="#09090b"/>
+  <rect width="1200" height="320" fill="url(#dots)"/>
+</g>
+<rect x="0.5" y="0.5" width="1199" height="319" rx="19.5" fill="none" stroke="#27272a"/>
+<text class="in d1" x="72" y="112" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,&quot;Liberation Mono&quot;,monospace" font-size="16" letter-spacing="4" fill="#71717a">PLANT IT · BACKEND</text>
+<text class="in d2" x="70" y="180" font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,Helvetica,Arial,sans-serif" font-size="64" font-weight="700" letter-spacing="-2" fill="#fafafa">Plant IT API</text>
+<text class="in d3" x="72" y="224" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,&quot;Liberation Mono&quot;,monospace" font-size="19" fill="#a1a1aa">FastAPI on AWS Lambda</text>
+<path d="M750 161.0 L820 161.0" fill="none" stroke="#3f3f46" stroke-width="1.5"/><path d="M930 153.0 C970 153.0 970 99.0 1010 99.0" fill="none" stroke="#3f3f46" stroke-width="1.5"/><path d="M930 169.0 C970 169.0 970 223.0 1010 223.0" fill="none" stroke="#3f3f46" stroke-width="1.5"/>
+<g><rect x="650" y="138" width="100" height="46" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"><animate attributeName="stroke" values="#3f3f46;#fafafa;#3f3f46" dur="0.7s" begin="p6.end"/></rect><text x="700.0" y="167" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,&quot;Liberation Mono&quot;,monospace" font-size="15" fill="#d4d4d8">app</text></g>
+<g><rect x="820" y="138" width="110" height="46" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"><animate attributeName="stroke" values="#3f3f46;#fafafa;#3f3f46" dur="0.7s" begin="p1.end;p3.end;p5.end"/></rect><text x="875.0" y="167" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,&quot;Liberation Mono&quot;,monospace" font-size="15" fill="#d4d4d8">lambda</text></g>
+<g><rect x="1010" y="76" width="130" height="46" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"><animate attributeName="stroke" values="#3f3f46;#fafafa;#3f3f46" dur="0.7s" begin="p2.end"/></rect><text x="1075.0" y="105" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,&quot;Liberation Mono&quot;,monospace" font-size="15" fill="#d4d4d8">dynamodb</text></g>
+<g><rect x="1010" y="200" width="130" height="46" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"><animate attributeName="stroke" values="#3f3f46;#fafafa;#3f3f46" dur="0.7s" begin="p4.end"/></rect><text x="1075.0" y="229" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,&quot;Liberation Mono&quot;,monospace" font-size="15" fill="#d4d4d8">bedrock</text></g>
+<circle r="4.5" fill="#fafafa" opacity="0"><animateMotion id="p1" dur="0.9s" begin="0.8s;p6.end+0.6s" path="M750 161.0 L820 161.0" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="0.9s" begin="p1.begin"/></circle>
+<circle r="4.5" fill="#fafafa" opacity="0"><animateMotion id="p2" dur="0.9s" begin="p1.end+0.15s" path="M930 153.0 C970 153.0 970 99.0 1010 99.0" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="0.9s" begin="p2.begin"/></circle>
+<circle r="4.5" fill="#fafafa" opacity="0"><animateMotion id="p3" dur="0.9s" begin="p2.end+0.15s" path="M1010 99.0 C970 99.0 970 153.0 930 153.0" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="0.9s" begin="p3.begin"/></circle>
+<circle r="4.5" fill="#fafafa" opacity="0"><animateMotion id="p4" dur="0.9s" begin="p3.end+0.15s" path="M930 169.0 C970 169.0 970 223.0 1010 223.0" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="0.9s" begin="p4.begin"/></circle>
+<circle r="4.5" fill="#fafafa" opacity="0"><animateMotion id="p5" dur="0.9s" begin="p4.end+0.15s" path="M1010 223.0 C970 223.0 970 169.0 930 169.0" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="0.9s" begin="p5.begin"/></circle>
+<circle r="4.5" fill="#fafafa" opacity="0"><animateMotion id="p6" dur="0.9s" begin="p5.end+0.15s" path="M820 161.0 L750 161.0" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="0.9s" begin="p6.begin"/></circle>
+</svg>
